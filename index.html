@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFS - MOTORS </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/car-styles.css">
+    
+    <!-- Model Viewer for 3D models -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <button class="nav-button active" onclick="showPage('home')">HOME</button>
+            <button class="nav-button" onclick="showPage('models')">MODELS</button>
+            <button class="nav-button" onclick="showPage('3d-models')">3D MODELS</button>
+            <button class="nav-button" onclick="showPage('login')">LOGIN</button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <main id="home-page" class="page">
+        <section class="hero-section">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div>
+                        <h1 class="hero-main-title">BMW</h1>
+                        <h2 class="hero-subtitle">ULTIMATE DRIVING MACHINE</h2>
+                    </div>
+                    <p class="hero-description">
+                        Experience the perfect harmony of power, precision, and luxury. 
+                        Every BMW is engineered to deliver an unparalleled driving experience.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showPage('models')">
+                            DISCOVER BMW
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="images/bmw-car.png" alt="BMW Luxury Car" class="hero-car-image" />
+                </div>
+            </div>
+        </section>
+        
+        <!-- Smooth Transition Overlay -->
+        <div class="section-transition-overlay"></div>
+        
+        <!-- Porsche Hero Section -->
+        <section class="porsche-hero-section" id="porsche-section">
+            <div class="porsche-hero-background"></div>
+            <div class="porsche-hero-content">
+                <div class="porsche-image-container">
+                    <img src="images/porsche911.png" alt="Porsche 911 Sports Car" class="porsche-car-image" id="porsche-car" />
+                </div>
+                <div class="porsche-hero-text" id="porsche-text">
+                    <div>
+                        <h1 class="porsche-main-title">PORSCHE</h1>
+                        <h2 class="porsche-subtitle">PRECISION MEETS PASSION</h2>
+                    </div>
+                    <p class="porsche-description">
+                        Where engineering excellence meets pure emotion. Every Porsche is crafted 
+                        with legendary precision to deliver an unmatched driving experience that 
+                        ignites your passion for the road.
+                    </p>
+                    <div class="porsche-buttons">
+                        <button class="btn-porsche" onclick="showPage('models')">
+                            DISCOVER PORSCHE
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="porsche-bottom-gradient"></div>
+        </section>
+    </main>
+
+    <!-- Models Page -->
+    <main id="models-page" class="page hidden">
+        <section class="models-hero">
+            <div>
+                <h1 class="models-title">
+                    OUR <span style="color: var(--accent);">FEATURED</span> MODELS
+                </h1>
+                <p class="models-subtitle">
+                    Discover our exclusive collection of high-performance luxury vehicles, 
+                    each engineered for the ultimate driving experience.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Search and Filter Section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label class="filter-label">Search by Name:</label>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search cars...">
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Filter by Brand:</label>
+                    <select id="brand-filter" class="filter-select">
+                        <option value="all">All Brands</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Porsche">Porsche</option>
+                        <option value="Nissan">Nissan</option>
+                        <option value="Toyota">Toyota</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Price Range:</label>
+                    <select id="price-filter" class="filter-select">
+                        <option value="all">All Prices</option>
+                        <option value="0-1000000">Under ₹10,00,000</option>
+                        <option value="1000000-15000000">₹10,00,000 - ₹1,50,00,000</option>
+                        <option value="15000000-25000000">₹1,50,00,000 - ₹2,50,00,000</option>
+                        <option value="25000000-50000000">Above ₹2,50,00,000</option>
+                    </select>
+                </div>
+                
+                <button class="clear-filters-btn" onclick="clearAllFilters()">Clear Filters</button>
+            </div>
+        </section>
+        
+        <section class="models-grid-section" style="padding-bottom: 4rem;">
+            <div class="models-grid" id="models-grid">
+                <div class="car-card" data-brand="BMW" data-price="23800000" data-name="BMW M8" onclick="showCarDetails('BMW M8', '₹2,38,00,000', '4.4 V8, 617 hp, 3.0s 0-60 mph')">
+                    <img src="images/bmw-m8-gran-coupe-3840x2160-18374.jpg" alt="BMW M8" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">BMW M8</h3>
+                        <p class="car-price">₹2,38,00,000</p>
+                        <p class="car-specs">4.4 V8, 617 hp, 3.0s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="car-card" data-brand="Nissan" data-price="21200000" data-name="Nissan GTR" onclick="showCarDetails('Nissan GTR', '₹2,12,00,000', '4.4 V6, 667 hp, 2.9s 0-60 mph')">
+                    <img src="images/nissan-gtr.jpg" alt="Nissan GTR" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">Nissan GTR</h3>
+                        <p class="car-price">₹2,12,00,000</p>
+                        <p class="car-specs">4.4 V6, 667 hp, 2.9s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="car-card" data-brand="Nissan" data-price="21200000" data-name="Nissan GTR White" onclick="showCarDetails('Nissan GTR White', '₹2,12,00,000', '3.8 V6, 665 hp, 2.7s 0-60 mph')">
+                    <img src="images/nissan-gtr-white.jpg" alt="Nissan GTR White" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">Nissan GTR White</h3>
+                        <p class="car-price">₹2,12,00,000</p>
+                        <p class="car-specs">3.8 V6, 665 hp, 2.7s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="car-card" data-brand="Toyota" data-price="9500000" data-name="Toyota Supra" onclick="showCarDetails('Toyota Supra', '₹95,00,000', '3.0L I6, 382 hp, 3.9s 0-60 mph')">
+                    <img src="images/toyota-supra.jpg" alt="Toyota Supra" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">Toyota Supra</h3>
+                        <p class="car-price">₹95,00,000</p>
+                        <p class="car-specs">3.0L I6, 382 hp, 3.9s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="car-card" data-brand="Porsche" data-price="35000000" data-name="Porsche 911" onclick="showCarDetails('Porsche 911', '₹3,50,00,000', '3.0L H6 Turbo, 379 hp, 4.0s 0-60 mph')">
+                    <img src="images/blackporsche.jpg" alt="Porsche 911" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">Porsche 911</h3>
+                        <p class="car-price">₹3,50,00,000</p>
+                        <p class="car-specs">3.0L H6 Turbo, 379 hp, 4.0s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="car-card" data-brand="BMW" data-price="12500000" data-name="BMW X5" onclick="showCarDetails('BMW X5', '₹1,25,00,000', '3.0L I6, 335 hp, 5.3s 0-60 mph')">
+                    <img src="images/bmw-x5-qi3976rbvblapjhy.jpg" alt="BMW X5" class="car-image" />
+                    <div class="car-details">
+                        <h3 class="car-name">BMW X5</h3>
+                        <p class="car-price">₹1,25,00,000</p>
+                        <p class="car-specs">3.0L I6, 335 hp, 5.3s 0-60 mph</p>
+                        <button class="btn-primary" style="width: 100%;">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Page -->
+    <main id="login-page" class="page hidden">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1 class="login-title">USER LOGIN</h1>
+                    <p class="login-subtitle">Access your exclusive CARS experience</p>
+                </div>
+                
+                <div class="login-content">
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="your.email@example.com"
+                                class="form-input"
+                                required
+                            />
+                            <div class="form-error" id="email-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                class="form-input"
+                                required
+                            />
+                            <div class="form-error" id="password-error"></div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; font-size: 1rem; padding: 0.75rem;" id="login-btn">
+                            SIGN IN
+                        </button>
+                    </form>
+
+                    <div class="login-options">
+                        <div class="forgot-password">
+                            <a href="#" class="login-link">Forgot your password?</a>
+                        </div>
+                        <div class="create-account">
+                            Don't have an account? 
+                            <a href="#" class="login-link">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3D Models Page --->
+    <main id="3d-models-page" class="page hidden">
+        <div class="viewer-container-main">
+            <!-- Exit Button -->
+            <button class="exit-3d-btn-main" onclick="showPage('home')" title="Back to Home">
+                ×
+            </button>
+            
+            <!-- Navigation Arrows - PROPERLY POSITIONED -->
+            <button class="nav-arrow-main nav-left-main" onclick="previousModel3D()" title="Previous Car">‹</button>
+            <button class="nav-arrow-main nav-right-main" onclick="nextModel3D()" title="Next Car">›</button>
+            
+            <!-- Compact Car Header -->
+            <div class="car-header-main">
+                <h1 id="current-car-name">BMW M4</h1>
+                <p id="current-car-desc">ADRO Bodykit Edition</p>
+            </div>
+            
+            <!-- Compact Color Picker -->
+            <div class="color-picker-main">
+                <button class="color-btn-main" onclick="toggleColorPicker3D()" title="Change Color">🎨</button>
+                <div class="color-dropdown-main" id="colorDropdown3D">
+                    <div class="color-title-main">Choose Color</div>
+                    <div class="color-grid-main">
+                        <div class="color-option-main color-original active" onclick="changeColor3D('original')" title="Original"></div>
+                        <div class="color-option-main color-red" onclick="changeColor3D('red')" title="Racing Red"></div>
+                        <div class="color-option-main color-blue" onclick="changeColor3D('blue')" title="Ocean Blue"></div>
+                        <div class="color-option-main color-white" onclick="changeColor3D('white')" title="Pearl White"></div>
+                        <div class="color-option-main color-black" onclick="changeColor3D('black')" title="Midnight Black"></div>
+                        <div class="color-option-main color-silver" onclick="changeColor3D('silver')" title="Platinum Silver"></div>
+                        <div class="color-option-main color-gold" onclick="changeColor3D('gold')" title="Champagne Gold"></div>
+                        <div class="color-option-main color-green" onclick="changeColor3D('green')" title="Emerald Green"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Model Info -->
+            <div class="model-info-main">
+                <div>Model: <span id="model-counter-main">1 of 6</span></div>
+                <div>Status: <span id="model-status-main">Loading...</span></div>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div class="loading-main" id="loading3D">
+                <div class="spinner-main"></div>
+                <div>Loading 3D Model...</div>
+            </div>
+            
+            <!-- 3D Model Viewer -->
+            <model-viewer 
+                id="premium-car-model"
+                alt="3D Car Model"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="3000"
+                rotation-per-second="20deg"
+                environment-image="neutral"
+                shadow-intensity="1.5"
+                camera-orbit="0deg 75deg 3.5m"
+                min-camera-orbit="auto auto 0.5m"
+                max-camera-orbit="auto auto 8m"
+                interaction-policy="always-allow"
+                field-of-view="30deg"
+                style="width: 100%; height: 100%; background: transparent;">
+            </model-viewer>
+        </div>
+    </main>
+
+    <script src="js/car-app.js"></script>
+</body>
+</html>
